@@ -5,6 +5,10 @@ set -x GEM_HOME "$HOME/.gems"
 set -x GRIM_DEFAULT_DIR "$HOME/Pictures/Screenshots/"
 set -x PYENV_ROOT $HOME/.pyenv
 
+# colors in terminal
+set -x TERM xterm-256color
+set -x COLORTERM truecolor
+
 fish_add_path "$HOME/bin"
 fish_add_path "$PYENV_ROOT/bin"
 fish_add_path "$GEM_HOME/bin"
