@@ -15,7 +15,7 @@
     ~/.config/systemd: systemd
     ~/.gnupg/gpg.conf: gnupg/gpg.conf
     ~/.gitconfig: git/gitconfig
-    ~/.vibe/AGENTS.md: AGENTS.md
+    ~/.vibe/AGENTS.md: vibe/AGENTS.md
     ~/.vimrc: vim/vimrc
     ~/.profile: X/profile
     ~/.xinitrc: X/xinitrc
