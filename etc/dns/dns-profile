@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    echo "Usage: sudo $0 {ch|fr|dhcp}" >&2
+    exit 2
+fi
+
+case "$1" in
+    ch|fr)
+        profile="$1"
+
+        install -m 0644 \
+            "/etc/dnscrypt-proxy/profiles/$profile.toml" \
+            /etc/dnscrypt-proxy/dnscrypt-proxy.toml
+
+        install -m 0644 \
+            /etc/dnsmasq/profiles/encrypted.conf \
+            /etc/dnsmasq.conf
+
+        systemctl restart dnscrypt-proxy.service dnsmasq.service
+        ;;
+
+    dhcp)
+        # No dnscrypt profile is needed in this mode.
+        install -m 0644 \
+            /etc/dnsmasq/profiles/dhcp.conf \
+            /etc/dnsmasq.conf
+
+        systemctl stop dnscrypt-proxy.service
+        systemctl restart dnsmasq.service
+        ;;
+
+    *)
+        echo "Usage: sudo $0 {ch|fr|dhcp}" >&2
+        exit 2
+        ;;
+esac

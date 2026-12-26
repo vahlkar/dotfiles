@@ -46,6 +46,8 @@ target of `~/bin` and contains only shared scripts).
 reference but is NOT installed by dotbot. Deploy or adapt it manually:
 
 - `etc/iptables/` — sample firewall rules (used with `bin/nat_activate.sh`)
+- `etc/dns/` — manual dnscrypt-proxy/dnsmasq profiles and switcher; deploy with
+  `sudo etc/dns/install.sh` (not installed by Dotbot)
 - `etc/udev/usb-wifi/` — udev rule, netctl hook and script to switch
   network interfaces when a USB wifi adapter is plugged in. The rule
   (`50-usb-wifi.rules`) still contains `<IF-NAME>` / `<MAC-ADDR>`

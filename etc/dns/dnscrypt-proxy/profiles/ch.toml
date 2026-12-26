@@ -1,0 +1,110 @@
+# Switzerland: Quad9 Secure (malware-blocking) over IPv4.
+# Explicit server_names bypass require_* filters; review provider policies manually.
+server_names = ['quad9-dnscrypt-ip4-filter-pri']
+
+listen_addresses = ['127.0.0.1:53000', '[::1]:53000']
+max_clients = 250
+
+ipv4_servers = true
+ipv6_servers = true
+dnscrypt_servers = true
+doh_servers = true
+odoh_servers = false
+
+require_dnssec = true
+require_nolog = true
+require_nofilter = true
+disabled_server_names = []
+
+force_tcp = false
+http3 = false
+http3_probe = false
+timeout = 5000
+keepalive = 30
+
+log_file = '/var/log/dnscrypt-proxy/dnscrypt-proxy.log'
+use_syslog = true
+log_files_max_size = 10
+log_files_max_age = 7
+log_files_max_backups = 1
+
+cert_refresh_delay = 240
+
+# Bootstrap resolvers are used for initialization, not normal user queries.
+bootstrap_resolvers = ['1.1.1.1:53', '8.8.8.8:53']
+ignore_system_dns = true
+netprobe_timeout = 60
+netprobe_address = '1.1.1.1:53'
+
+block_ipv6 = false
+block_unqualified = true
+block_undelegated = true
+reject_ttl = 10
+
+cache = true
+cache_size = 4096
+cache_min_ttl = 2400
+cache_max_ttl = 86400
+cache_neg_min_ttl = 60
+cache_neg_max_ttl = 600
+
+[query_log]
+format = 'tsv'
+
+[nx_log]
+format = 'tsv'
+
+[sources.public-resolvers]
+urls = [
+  'https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md',
+  'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md',
+  'https://cdn.jsdelivr.net/gh/DNSCrypt/dnscrypt-resolvers@master/v3/public-resolvers.md'
+]
+cache_file = '/var/cache/dnscrypt-proxy/public-resolvers.md'
+minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+refresh_delay = 73
+prefix = ''
+
+[sources.relays]
+urls = [
+  'https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/relays.md',
+  'https://download.dnscrypt.info/resolvers-list/v3/relays.md',
+  'https://cdn.jsdelivr.net/gh/DNSCrypt/dnscrypt-resolvers@master/v3/relays.md'
+]
+cache_file = '/var/cache/dnscrypt-proxy/relays.md'
+minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+refresh_delay = 73
+prefix = ''
+
+[broken_implementations]
+# Workarounds for resolvers with known fragmentation bugs.
+fragments_blocked = [
+  'cisco',
+  'cisco-ipv6',
+  'cisco-familyshield',
+  'cisco-familyshield-ipv6',
+  'cisco-sandbox',
+  'cleanbrowsing-adult',
+  'cleanbrowsing-adult-ipv6',
+  'cleanbrowsing-family',
+  'cleanbrowsing-family-ipv6',
+  'cleanbrowsing-security',
+  'cleanbrowsing-security-ipv6',
+]
+
+[anonymized_dns]
+skip_incompatible = false
+
+[ip_encryption]
+algorithm = "none"
+key = ""
+
+[monitoring_ui]
+enabled = false
+listen_address = "127.0.0.1:8080"
+username = "admin"
+password = "changeme"
+tls_certificate = ""
+tls_key = ""
+enable_query_log = true
+privacy_level = 1
