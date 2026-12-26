@@ -1,6 +1,6 @@
 # Switzerland: Quad9 Secure (malware-blocking) over IPv4.
 # Explicit server_names bypass require_* filters; review provider policies manually.
-server_names = ['quad9-dnscrypt-ip4-filter-pri']
+server_names = ['quad9-dnscrypt-ip4-filter-pri', 'quad9-dnscrypt-ip6-filter-pri']
 
 listen_addresses = ['127.0.0.1:53000', '[::1]:53000']
 max_clients = 250
