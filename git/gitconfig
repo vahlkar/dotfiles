@@ -3,6 +3,7 @@
 	email = volodia@laniel.eu
 [color]
 	ui = true
+	diff = always
 [alias]
 	co = checkout
 	ci = commit
