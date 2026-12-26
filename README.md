@@ -13,9 +13,10 @@ The profile defaults to the machine's hostname. Available profiles live in
 ## Structure
 
 Shared configuration lives at the top level and is installed on every
-machine via `install.conf.yaml`. Machine-specific files live in
-`hosts/<profile>/` and are installed on top of the shared set by
-`hosts/<profile>/install.yaml`.
+machine via `install.conf.yaml`. The root `AGENTS.md` provides shared Git
+workflow instructions for AI coding agents and is linked to
+`~/.vibe/AGENTS.md`. Machine-specific files live in `hosts/<profile>/` and are
+installed on top of the shared set by `hosts/<profile>/install.yaml`.
 
 Host overlays used by shared configs:
 
